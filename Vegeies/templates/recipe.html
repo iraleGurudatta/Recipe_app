@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %} 
+<div class="container" mt-5>
+    <h1 class="text-center">Add Recipe</h1>
+  <form>
+  <div class="mb-3" "col-mx-auto card p-3" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}  
+    <label for="exampleInputEmail1" name="recipe_name" class="form-label">Recipe Name</label>
+    <input type="text" class="form-control" >
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" name="recipe_description" class="form-label">Recipe Description</label>
+    <textarea class="form-control" >
+        
+    </textarea>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" name="recipe_image" class="form-label">Recipe Image</label>
+    <input type="file" class="form-control" >
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+    </div>
+    
+{% endblock %}  
