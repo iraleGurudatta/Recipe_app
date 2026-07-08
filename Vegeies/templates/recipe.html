@@ -41,6 +41,8 @@
       <th scope="col">Recipe Name</th>
       <th scope="col">Recipe Description</th>
       <th scope="col">Recipe Image</th>
+      <th scope="col">Actions</th>
+
     </tr>
   
   </thead>
@@ -59,9 +61,17 @@
         No Image
     {% endif %}
       </td>
+      <td>
+    <form method="POST" action="{% url 'delete_recipe' recipe.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+            Delete
+        </button>
+    </form>
+</td>
     </tr>
     {%endfor%}
-      
+    
   </tbody>
 </table>
 </div>

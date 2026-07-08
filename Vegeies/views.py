@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import Recipe
 
 # # Create your views here.
@@ -37,5 +37,13 @@ def recipe(request):
     context = {
         "recipes": queryset
     }
+    
 
     return render(request, "recipe.html", context)
+
+def delete_recipe(request, recipe_id):
+    queryset = Recipe.objects.get(id=recipe_id)
+    if request.method == "POST":
+        queryset.delete()
+    
+    return redirect("recipe")
