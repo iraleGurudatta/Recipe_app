@@ -23,7 +23,8 @@ from Vegeies import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.recipe, name='recipe'),
-    path('delete_recipe/<int:recipe_id>/', views.delete_recipe, name='delete_recipe')
+    path('delete_recipe/<int:recipe_id>/', views.delete_recipe, name='delete_recipe'),
+    path('update_recipe/<int:recipe_id>/', views.update_recipe, name='update_recipe')
 ]
 
 if settings.DEBUG:
