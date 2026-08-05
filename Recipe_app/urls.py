@@ -24,7 +24,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.recipe, name='recipe'),
     path('delete_recipe/<int:recipe_id>/', views.delete_recipe, name='delete_recipe'),
-    path('update_recipe/<int:recipe_id>/', views.update_recipe, name='update_recipe')
+    path('update_recipe/<int:recipe_id>/', views.update_recipe, name='update_recipe'),
+    path('login/', views.login_page, name='login')
 ]
 
 if settings.DEBUG:

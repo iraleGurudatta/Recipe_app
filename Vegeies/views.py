@@ -64,3 +64,5 @@ def delete_recipe(request, recipe_id):
         queryset.delete()
     
     return redirect("recipe")
+def login_page(request):
+    return render(request, "login.html")
